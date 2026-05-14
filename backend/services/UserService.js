@@ -41,7 +41,7 @@ const userService = {
       if (!user) {
         throw new Error("User not found");
       }
-      Object.assign(user, updateData);
+      Object.assign(user, updateData); //object mapping
       await user.save();
       const { password, ...userWithoutPassword } = user.toObject();
       return userWithoutPassword;
@@ -74,7 +74,7 @@ const userService = {
       if (!isMatch) {
         throw new Error("Current password is incorrect");
       }
-      user.password = await bcrypt.hash(newPassword, 10);
+      user.password = newPassword;
       await user.save();
       return true;
     } catch (error) {

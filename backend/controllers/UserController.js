@@ -3,7 +3,11 @@ import userService from "../services/UserService.js";
 const userController = {
   getUserDetails: async (req, res) => {
     try {
-      const userId = req.params.id;
+      const userId = req.params.id; //http://localhost:3000/api/users/1
+      // http://localhost:3000 - base url
+      // /api - prefix
+      // /users - endpoint
+      // /1 - parameter
       const user = await userService.getUserDetails(userId);
       res.status(200).json({ status: "success", data: user });
     } catch (error) {
