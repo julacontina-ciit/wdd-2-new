@@ -1,23 +1,20 @@
 import express from "express";
 import connectDB from "./config/db.js";
 import userRouter from "./routes/UserRoute.js";
+import cors from "cors";
 
 const app = express();
 app.use(express.json());
+app.use(
+    cors({
+        origin: "http://localhost:5173",
+        methods: ["GET", "POST"],
+    }),
+);
 app.use("/api/users", userRouter);
 
 app.listen(3000, () => {
-  console.log("Hello from Express.");
-  //connect to mongodb
-  connectDB();
-});
-
-//endpoints
-//get method
-//http://localhost:3000/welcome
-app.get("/welcome", async (req, res) => {
-  //"handshake from express"
-  res.status(200).json({
-    message: "Handshake from express.",
-  });
+    console.log("\nHello from Express.\n");
+    //connect to mongodb
+    connectDB();
 });
